@@ -1,5 +1,5 @@
 // Com internet usa a versão nova; sem internet usa a cópia guardada.
-const VERSAO = "coleta-v4";
+const VERSAO = "coleta-v5";
 const ARQUIVOS = ["./", "index.html", "estilo.css", "zip.js", "app.js", "manifest.webmanifest", "icone-192.png", "icone-512.png"];
 
 self.addEventListener("install", (e) => {

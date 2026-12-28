@@ -13,7 +13,7 @@ const AREAS = {
 const SIMNAO = ["Sim", "Não"];
 const PERIODOS = ["Diurno", "Noturno"];
 
-const VERSAO_APP = "4";
+const VERSAO_APP = "5";
 
 // explicações mostradas em destaque, antes do campo
 const DEFINICOES = {
@@ -59,7 +59,8 @@ const F_POSICAO = [
     "Locais que sofrem mais com ruído perto do ponto: casas, escolas, hospitais, creches, asilos. Diga quais e a distância, ou escreva Nenhum."],
   ["lat", "Latitude"], ["lon", "Longitude"],
 ];
-const F_HORARIO = [["data", "Data *", "data"], ["hora", "Hora de início *", "hora"]];
+const F_HORARIO = [["data", "Data *", "data"], ["hora", "Hora de início *", "hora"],
+  ["swn", "Nº SWN da medição *", "texto", "Número do arquivo salvo no medidor para esta medição"]];
 const F_SONS = [
   ["impulsivo", "Percebeu som impulsivo da fonte? *", SIMNAO,
     "Pancadas ou estalos curtos e repentinos: batida de martelo, prensa, queda de peças, disparo de ar."],
@@ -72,6 +73,7 @@ const F_SONS = [
 const F_AVISO = [["laeq", "LAeq lido no visor (opcional)", "numero", "Só para avisar se é preciso medir o residual"]];
 const F_RESIDUAL = [
   ["residual", "LAeq residual lido no visor (dB)", "numero"],
+  ["swn_residual", "Nº SWN do residual", "texto", "Número do arquivo da medição do residual"],
   ["local_residual", "Onde e quando o residual foi medido", "longo"],
   ["justificativa_residual", "Justificativa se o residual não foi medido", "longo"],
 ];
