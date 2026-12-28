@@ -13,6 +13,18 @@ const AREAS = {
 const SIMNAO = ["Sim", "Não"];
 const PERIODOS = ["Diurno", "Noturno"];
 
+const VERSAO_APP = "4";
+
+// explicações mostradas em destaque, antes do campo
+const DEFINICOES = {
+  receptores: ["O que são receptores sensíveis?",
+    "Locais próximos onde as pessoas sofrem mais com o ruído: casas, escolas, creches, hospitais, clínicas e asilos. Anote quais são e a distância aproximada. Se não houver, escreva Nenhum."],
+  impulsivo: ["O que é som impulsivo?",
+    "Som curto e repentino, como pancada, estalo ou explosão: batida de martelo, prensa, queda de peças metálicas, descarga de ar comprimido."],
+  intrusivos: ["O que são sons intrusivos?",
+    "Sons que não vêm da fonte avaliada e interferem na medição: latido, buzina, caminhão passando, avião, conversa perto do medidor. Pause a medição ou descarte o trecho e anote aqui o que excluiu."],
+};
+
 // [chave, rótulo, tipo ou lista de opções, dica]
 const F_CLIENTE = [
   ["Razão social", "Razão social *"], ["Nome fantasia", "Nome fantasia"], ["CNPJ", "CNPJ *"],
@@ -124,7 +136,10 @@ function campos(lista, obj, aoMudar) {
     ctl.value = obj[chave] ?? "";
     ctl.dataset.chave = chave;
     ctl.addEventListener("input", () => { obj[chave] = ctl.value; aoMudar(); });
-    return el("div", {}, el("label", { for: id }, rotulo || chave), ctl, dica ? el("small", {}, dica) : null);
+    const def = DEFINICOES[chave];
+    return el("div", {}, el("label", { for: id }, rotulo || chave),
+      def ? el("div", { class: "definicao" }, el("strong", {}, def[0]), " " + def[1]) : null,
+      ctl, dica && !def ? el("small", {}, dica) : null);
   });
 }
 
@@ -252,6 +267,7 @@ async function inicio() {
     }),
     ...coletas.reverse().map((c) => item(c.nome, `${c.pontos.length} ponto(s)`, "", () => ir(c.id))),
     coletas.length ? null : el("p", {}, "Nenhuma coleta neste aparelho."),
+    el("small", {}, `Versão ${VERSAO_APP}`),
   ];
 }
 
