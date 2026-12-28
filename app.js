@@ -17,23 +17,13 @@ const PERIODOS = ["Diurno", "Noturno"];
 const F_CLIENTE = [
   ["Razão social", "Razão social *"], ["Nome fantasia", "Nome fantasia"], ["CNPJ", "CNPJ *"],
   ["Endereço", "Endereço *", "texto", "Rua, número, bairro"], ["CEP", "CEP"],
-  ["Município/UF", "Município/UF *"], ["CNAE", "CNAE"], ["Grau de risco", "Grau de risco"],
-  ["Objetivo da medição", "Objetivo da medição *", "longo"],
+  ["Município/UF", "Município/UF *"], ["CNAE", "CNAE"],
   ["Atividade desenvolvida", "Atividade desenvolvida *", "longo"],
   ["Horário de funcionamento", "Horário de funcionamento"],
   ["Períodos de operação da empresa", "Períodos de operação *", ["Diurno", "Diurno e Noturno", "Noturno"]],
   ["Método de medição", "Método de medição *", ["Simplificado", "Detalhado"]],
   ["Descrição do entorno", "Descrição do entorno *", "longo"],
-  ["Receptores sensíveis próximos?", "Há receptores sensíveis próximos? *", SIMNAO],
   ["Tipo de área", "Tipo de área *", Object.keys(AREAS), "Vale para todos os pontos"],
-  ["Tempo de medição (min)", "Tempo de medição (min) *", "numero", "Vale para todas as medições"],
-  ["Tempo de integração T (min)", "Tempo de integração T (min) *", "numero", "Vale para todas as medições"],
-  ["Zoneamento municipal", "Zoneamento municipal"],
-  ["Justificativa da classificação da área", "Justificativa do tipo de área *", "longo"],
-  ["Justificativa do tempo de medição e integração", "Justificativa do tempo de medição *", "longo"],
-  ["Legislação municipal", "Legislação municipal", "texto", "Deixe vazio se não houver"],
-  ["Limite municipal diurno (dB)", "Limite municipal diurno (dB)", "numero", "Só se houver lei local"],
-  ["Limite municipal noturno (dB)", "Limite municipal noturno (dB)", "numero", "Só se houver lei local"],
 ];
 const F_EQUIP = [
   ["Marca"], ["Modelo"], ["Classe", null, ["1", "2"]], ["Norma de referência"], ["Nº de série"],
@@ -42,38 +32,29 @@ const F_EQUIP = [
 const F_SONOMETRO = [...F_EQUIP, ["Microfone (marca, modelo e nº de série)"], ["Filtros de banda", null, ["1/1", "1/3", "Nenhum"]]];
 const F_CALIBRADOR = [...F_EQUIP, ["Nível de ajuste (dB)", null, "numero"]];
 const F_CLIMA = [
-  ["Velocidade máxima do vento (m/s)", "Velocidade máxima do vento (m/s) *", "numero"],
+  ["Velocidade máxima do vento (m/s)", "Velocidade do vento (m/s) *", ["< 5", "> 5"], "Padrão: menor que 5 m/s. Mude se ventar mais."],
   ["Houve chuva?", "Houve chuva? *", SIMNAO], ["Houve trovoada?", "Houve trovoada? *", SIMNAO],
   ["Protetor de vento utilizado?", "Protetor de vento utilizado? *", SIMNAO],
-  ["Temperatura (°C)", "Temperatura (°C)", "numero"], ["Umidade relativa (%)", "Umidade relativa (%)", "numero"],
-  ["Pressão atmosférica (hPa)", "Pressão atmosférica (hPa)", "numero"],
-  ["Instrumento usado para o clima", "Instrumento usado para o clima"],
+  ["Temperatura (°C)", "Temperatura (°C)", "numero"],
   ["Responsável pela coleta", "Responsável pela coleta"], ["Observações gerais", "Observações gerais", "longo"],
-];
-const F_FONTE = [
-  ["Fonte", "Fonte *"], ["Localização", "Localização"],
-  ["Tipo de som", "Tipo de som", ["Contínuo", "Intermitente", "Impulsivo", "Tonal"]],
-  ["Horário de funcionamento", "Horário de funcionamento"],
-  ["Funcionamento durante a medição", "Funcionamento durante a medição *", "longo"],
-  ["Objeto de avaliação?", "Objeto de avaliação?", SIMNAO],
-];
-const F_RECEPTOR = [
-  ["Receptor", "Receptor *"], ["Tipo", "Tipo"], ["Distância (m)", "Distância (m)", "numero"],
-  ["Direção", "Direção"], ["Ponto associado", "Ponto associado"],
 ];
 // dados do ponto: preenchidos uma vez, valem para o diurno e o noturno
 const F_POSICAO = [
   ["descricao", "Descrição / endereço do ponto *", "longo"],
   ["altura", "Altura do microfone (m) *", "numero", "Entre 1,2 e 1,5 m"],
   ["distancia", "Distância a paredes, muros ou veículos (m) *", "numero", "2 m ou mais"],
+  ["receptores", "Receptores sensíveis próximos *", "longo",
+    "Locais que sofrem mais com ruído perto do ponto: casas, escolas, hospitais, creches, asilos. Diga quais e a distância, ou escreva Nenhum."],
   ["lat", "Latitude"], ["lon", "Longitude"],
 ];
 const F_HORARIO = [["data", "Data *", "data"], ["hora", "Hora de início *", "hora"]];
 const F_SONS = [
-  ["impulsivo", "Percebeu som impulsivo da fonte? *", SIMNAO],
-  ["tonal", "Percebeu som tonal (apito, zumbido) da fonte? *", SIMNAO],
-  ["fontes", "Fontes percebidas *", "longo"],
-  ["intrusivos", "Sons intrusivos excluídos", "longo"],
+  ["impulsivo", "Percebeu som impulsivo da fonte? *", SIMNAO,
+    "Pancadas ou estalos curtos e repentinos: batida de martelo, prensa, queda de peças, disparo de ar."],
+  ["tonal", "Percebeu som tonal da fonte? *", SIMNAO, "Um tom que se destaca: apito, zumbido, chiado agudo, ronco contínuo."],
+  ["fontes", "Fontes geradoras de ruído *", "longo", "O que se ouve no ponto. Separe por vírgula: compressor, exaustor, tráfego."],
+  ["intrusivos", "Sons intrusivos excluídos", "longo",
+    "Sons de fora, que não são da fonte avaliada e atrapalharam a medição (latido, buzina, caminhão passando, avião) e que você pausou ou descartou."],
   ["obs", "Observações", "longo"],
 ];
 const F_AVISO = [["laeq", "LAeq lido no visor (opcional)", "numero", "Só para avisar se é preciso medir o residual"]];
@@ -133,7 +114,8 @@ function campos(lista, obj, aoMudar) {
     const id = "f_" + chave.replace(/\W/g, "_") + "_" + novoId();
     let ctl;
     if (Array.isArray(tipo)) {
-      ctl = el("select", { id }, el("option", { value: "" }, "—"), ...tipo.map((o) => el("option", { value: o }, o)));
+      const opcoes = obj[chave] && !tipo.includes(obj[chave]) ? [...tipo, obj[chave]] : tipo;
+      ctl = el("select", { id }, el("option", { value: "" }, "—"), ...opcoes.map((o) => el("option", { value: o }, o)));
     } else if (tipo === "longo") {
       ctl = el("textarea", { id });
     } else {
@@ -219,7 +201,8 @@ function faltasMedicao(p, periodo, fotos) {
   for (const [chave, rotulo] of [...F_HORARIO, ...F_SONS]) if (rotulo.endsWith("*") && !m[chave]) f.push(rotulo.slice(0, -2));
   const tem = (tipo) => fotos.some((x) => x.grupo === grupoDe(p, periodo, tipo));
   if (!tem()) f.push("Foto do ponto");
-  if (!tem("tabela")) f.push("Imagem do resultado");
+  if (!tem("tabela")) f.push("Imagem da tabela do resultado");
+  if (!tem("grafico")) f.push("Imagem do gráfico");
   return f;
 }
 
@@ -260,9 +243,9 @@ async function inicio() {
       const c = {
         id: novoId(), nome: nome.trim(), cliente: { "Método de medição": "Simplificado" },
         equipamentos: ultima ? structuredClone(ultima.equipamentos) : [
-          { Marca: "Instrutherm", Modelo: "DEC-6000", "Norma de referência": "IEC 61672" },
+          { Marca: "Instrutherm", Modelo: "DEC-6000", Classe: "2", "Norma de referência": "IEC 61672" },
           { Marca: "Instrutherm", Modelo: "CAL-5000", "Norma de referência": "IEC 60942" }],
-        campo: {}, ajustes: { Diurno: {}, Noturno: {} }, fontes: [], receptores: [], pontos: [],
+        campo: { "Velocidade máxima do vento (m/s)": "< 5" }, ajustes: { Diurno: {}, Noturno: {} }, fontes: [], receptores: [], pontos: [],
       };
       await salvar(c);
       ir(c.id);
@@ -284,8 +267,6 @@ async function menu(c) {
     item("Equipamentos", "", "", () => ir(c.id, "equipamentos")),
     item("Ajuste com o calibrador", "", "", () => ir(c.id, "ajustes")),
     item("Condições ambientais", ...preenchido(c.campo, F_CLIMA), () => ir(c.id, "clima")),
-    item("Fontes sonoras", `${c.fontes.length}`, c.fontes.length ? "ok" : "falta", () => ir(c.id, "fontes")),
-    item("Receptores", `${c.receptores.length}`, "", () => ir(c.id, "receptores")),
     item("Mapa e logo", "", "", () => ir(c.id, "imagens")),
     botao("Conferir e exportar", () => ir(c.id, "exportar")),
     botao("Excluir esta coleta", async () => {
@@ -294,19 +275,6 @@ async function menu(c) {
       await pedido(loja("coletas", "readwrite").delete(c.id));
       ir("");
     }, "perigo"),
-  ];
-}
-
-function listaEditavel(c, chave, campos_, nome, titulo, redesenhar) {
-  return [titulo,
-    ...c[chave].map((o, i) => el("div", { class: "bloco" }, ...campos(campos_, o, () => salvar(c)),
-      botao("Remover " + nome, async () => {
-        if (!confirm("Remover este item?")) return;
-        c[chave].splice(i, 1);
-        await salvar(c);
-        redesenhar();
-      }, "perigo"))),
-    botao("+ Adicionar " + nome, async () => { c[chave].push({}); await salvar(c); redesenhar(); }),
   ];
 }
 
@@ -383,13 +351,11 @@ async function ponto(c, p, periodo, redesenhar) {
     redesenhar();
   });
   if (m.inicio) {
-    const previsto = c.cliente["Tempo de medição (min)"];
     const tique = () => {
       if (!relogio.isConnected && relogio.dataset.ligado) return clearInterval(t);
       relogio.dataset.ligado = 1;
       const s = Math.floor((Date.now() - m.inicio) / 1000);
-      relogio.textContent = `Medindo há ${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`
-        + (previsto ? ` (previsto: ${previsto} min)` : "");
+      relogio.textContent = `Medindo há ${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
     };
     const t = setInterval(tique, 1000);
     tique();
@@ -414,7 +380,7 @@ async function ponto(c, p, periodo, redesenhar) {
       ...campos(F_SONS, m, mudou)),
     await galeriaDe("", "Fotos do ponto"),
     await galeriaDe("tabela", "Resultado: tabela do medidor"),
-    await galeriaDe("grafico", "Resultado: gráfico (se houver)"),
+    await galeriaDe("grafico", "Resultado: gráfico (dele sai o tempo de medição)"),
     el("div", { class: "bloco" }, ...campos(F_AVISO, m, mudou)),
     el("details", { class: "bloco", open: m.residual || avisosMedicao(c, p, periodo).some(([t]) => t.includes("RESIDUAL")) ? "" : false },
       el("summary", {}, "Som residual (se passar do limite)"),
@@ -437,8 +403,6 @@ async function telaExportar(c) {
   for (const [k, r] of F_CLIENTE) if (r.endsWith("*") && !c.cliente[k]) pend.push(`Cliente: ${r.slice(0, -2)}`);
   for (const [k, r] of F_CLIMA) if (r.endsWith("*") && !c.campo[k]) pend.push(`Clima: ${r.slice(0, -2)}`);
   if (c.campo["Houve chuva?"] === "Sim" || c.campo["Houve trovoada?"] === "Sim") pend.push("Não é permitido medir com chuva ou trovoada.");
-  if (!c.fontes.length) pend.push("Nenhuma fonte sonora descrita.");
-  if (c.cliente["Receptores sensíveis próximos?"] === "Sim" && !c.receptores.length) pend.push("Receptores sensíveis não descritos.");
   if (!fotos.some((f) => f.grupo === "05_IMAGENS/mapa")) pend.push("Sem mapa (pode ser incluído no computador).");
   let medidas = 0;
   for (const p of c.pontos) for (const periodo of PERIODOS) {
@@ -465,11 +429,10 @@ async function telaExportar(c) {
 
 // coletas feitas na primeira versão: leva área, tempos e coordenadas para o lugar novo
 function migrar(c) {
+  c.campo["Velocidade máxima do vento (m/s)"] ||= "< 5";
   for (const p of c.pontos) {
     c.cliente["Tipo de área"] ||= p.area || "";
     for (const m of Object.values(p.medicoes)) {
-      c.cliente["Tempo de integração T (min)"] ||= m.integracao || "";
-      c.cliente["Tempo de medição (min)"] ||= m.duracao && num(m.duracao) > 0 ? m.duracao : "";
       p.lat ||= m.lat || "";
       p.lon ||= m.lon || "";
     }
@@ -496,8 +459,6 @@ async function desenhar() {
       el("div", { class: "bloco" }, el("strong", {}, "Calibrador acústico"), ...campos(F_CALIBRADOR, c.equipamentos[1], () => salvar(c)))];
   } else if (secao === "clima") r = ["Condições ambientais", ...campos(F_CLIMA, c.campo, () => salvar(c))];
   else if (secao === "ajustes") r = await ajustes(c, redesenhar);
-  else if (secao === "fontes") r = listaEditavel(c, "fontes", F_FONTE, "fonte", "Fontes sonoras", redesenhar);
-  else if (secao === "receptores") r = listaEditavel(c, "receptores", F_RECEPTOR, "receptor", "Receptores", redesenhar);
   else if (secao === "imagens") {
     r = ["Mapa e logo", await galeria(c, "05_IMAGENS/mapa", "Mapa com os pontos", redesenhar),
       await galeria(c, "05_IMAGENS/logo", "Logo do cliente", redesenhar)];
